@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube: Prefer Original Audio",
+  "version": "1.0",
+  "description": "Automatically select the original audio track on YouTube instead of AI-dubbed tracks.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtube.com/*",
+    "*://*.youtu.be/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*",
+        "*://*.youtu.be/*"
+      ],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "YouTube: Prefer Original Audio"
+  }
+}
